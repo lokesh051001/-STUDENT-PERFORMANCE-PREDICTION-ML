@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Sign In | LearnTrack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" class="nav-logo" style="margin-left: 0;">LearnTrack</a>
+            <a href="login.html" class="btn-secondary" style="font-size: 0.8rem; text-decoration: none; padding: 0.5rem 1rem;">Back to Selection</a>
+        </div>
+    </nav>
+
+    <main class="auth-wrapper" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+        <div class="glass-card" style="width: 100%; max-width: 450px; padding: 3rem; box-shadow: 0 40px 100px rgba(0,0,0,0.1);">
+            <h2 style="text-align: center; margin-bottom: 0.8rem; font-size: 2.2rem; font-weight: 800;">Student <span class="accent">Login</span></h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1rem;">Securely authenticate to access your history.</p>
+            
+            <form id="studentLoginForm">
+                <div class="input-group" style="margin-bottom: 1.8rem;">
+                    <label for="email" style="color: var(--text-dark); font-weight: 600; opacity: 0.9; margin-bottom: 0.5rem; display: block;">Email Address</label>
+                    <input type="email" id="email" required placeholder="your.name@example.com">
+                </div>
+
+                <div class="input-group" style="margin-bottom: 2rem;">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+
+                <div id="loginError" style="color: var(--danger); font-size: 0.85rem; margin-bottom: 1.5rem; display: none;">
+                    Please fill in all fields correctly.
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%;">
+                    Access Dashboard
+                </button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted);">
+                Demo: Enter any email to create a unique history profile.
+            </p>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('studentLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (Auth.login(email, password, 'student')) {
+                window.location.href = 'student-dashboard.html';
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

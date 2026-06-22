@@ -1,0 +1,50 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+service-account.json
+*.pem
+*.key
+
+# Python
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Databases
+instance/
+backend/instance/
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+
+# Logs
+*.log
+logs/
+
+# ML model artifacts
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+*.onnx
+
+# Uploads / generated user files
+uploads/
+media/
+storage/
+user_files/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

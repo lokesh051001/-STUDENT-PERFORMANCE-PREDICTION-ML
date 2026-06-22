@@ -1,0 +1,497 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institutional Intelligence | LearnTrack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="learntrack_favicon_1776319314886.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .dashboard-main {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: var(--bg-cream-deep);
+            border-right: 1px solid var(--border);
+            padding: 2.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.1);
+        }
+
+        .live-indicator {
+            width: 8px;
+            height: 8px;
+            background: #2ECC71;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px #2ECC71;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .search-container {
+            position: relative;
+            flex-grow: 1;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3rem;
+            background: rgba(26, 46, 37, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 15px;
+            color: var(--text-dark);
+            font-family: inherit;
+        }
+
+        .table-card {
+            background: var(--card-bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: 30px;
+            color: var(--text-dark);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card-mini {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card-mini::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--primary);
+            width: 0;
+            transition: width 1s ease-out;
+        }
+
+        .stat-card-mini:hover::after {
+            width: 100%;
+        }
+
+        .status-pill {
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .data-table th {
+            text-align: left;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        /* Flatpickr Premium Spacing & Style */
+        .flatpickr-calendar {
+            background: #fff;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1) !important;
+            border: 1px solid var(--border-light) !important;
+            border-radius: 16px !important;
+            padding: 0.5rem;
+            font-family: var(--font-body);
+        }
+
+        .flatpickr-day.selected {
+            background: var(--primary) !important;
+            border-color: var(--primary) !important;
+        }
+
+        .flatpickr-day:hover {
+            background: var(--bg-page) !important;
+        }
+
+        .flatpickr-months .flatpickr-month {
+            color: var(--text-heading) !important;
+            fill: var(--text-heading) !important;
+        }
+
+        .flatpickr-current-month .flatpickr-monthDropdown-months {
+            font-weight: 700 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-main">
+        <aside class="sidebar">
+            <a href="index.html" class="nav-logo" style="font-size: 1.8rem; margin-bottom: 4rem; display: block;">
+                LearnTrack
+            </a>
+
+            <nav style="flex-grow: 1;">
+                <a href="#" class="nav-item active">
+                    <i data-lucide="bar-chart-2"></i> Intelligence
+                </a>
+                <a href="predict.html" class="nav-item">
+                    <i data-lucide="flask-conical"></i> Simulator
+                </a>
+                <a href="about.html" class="nav-item">
+                    <i data-lucide="building-2"></i> Institutions
+                </a>
+            </nav>
+
+            <div class="glass-card" style="padding: 1.5rem; border-radius: 20px;">
+                <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem;">
+                    <div class="live-indicator"></div>
+                    <span style="font-size: 0.75rem; font-weight: 700; opacity: 0.8;">LIVE MONITORING</span>
+                </div>
+                <p style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.4;">
+                    Neural bridge active. All student telemetry synced in real-time.
+                </p>
+            </div>
+
+            <button onclick="Auth.logout()" class="btn-secondary"
+                style="margin-top: 2rem; width: 100%; border-color: rgba(239, 68, 68, 0.2); color: #ff6b6b;">
+                System Exit
+            </button>
+        </aside>
+
+        <main style="padding: 4rem; max-width: 1400px; width: 100%;">
+            <header style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem;">
+                <div>
+                    <h1 style="font-size: 3rem; letter-spacing: -2px; margin-bottom: 0.5rem;">Intelligence <span
+                            class="accent">Center</span></h1>
+                    <p style="color: var(--text-muted);">Institutional audit of predictive student outcomes and
+                        performances.</p>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button onclick="window.location.reload()" class="btn-secondary">Force Sync</button>
+                    <button onclick="Auth.clearGlobalLogs()" class="btn-secondary"
+                        style="border-color: rgba(239, 68, 68, 0.3); color: #ff6b6b;">Purge Memory</button>
+                </div>
+            </header>
+
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: 4rem;">
+                <div class="glass-card stat-card-mini">
+                    <span
+                        style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px;">Diagnostics</span>
+                    <div class="stat-num" id="totalPredictions" style="font-size: 3.5rem; margin-top: 0.5rem;">0</div>
+                </div>
+                <div class="glass-card stat-card-mini">
+                    <span
+                        style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px;">At-Risk</span>
+                    <div class="stat-num" id="highRiskCount"
+                        style="font-size: 3.5rem; margin-top: 0.5rem; color: #ff6b6b;">0</div>
+                </div>
+                <div class="glass-card stat-card-mini">
+                    <span
+                        style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px;">Avg Confidence</span>
+                    <div class="stat-num" id="avgProbability"
+                        style="font-size: 3.5rem; margin-top: 0.5rem; color: var(--primary);">0%</div>
+                </div>
+                <div class="glass-card stat-card-mini">
+                    <span
+                        style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px;">Active Students</span>
+                    <div class="stat-num" id="uniqueUsers" style="font-size: 3.5rem; margin-top: 0.5rem;">0</div>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; gap: 1.5rem; flex-wrap: wrap;">
+                    <h3 style="font-size: 1.5rem;">Prediction Activity</h3>
+                    <div
+                        style="display: flex; gap: 1rem; align-items: center; flex-grow: 1; justify-content: flex-end;">
+                        <div class="search-container" style="max-width: 250px; margin-bottom: 0;">
+                            <input type="text" id="searchInput" placeholder="Search audits..."
+                                style="margin-bottom: 0;">
+                        </div>
+                        <div style="position: relative; display: flex; align-items: center;">
+                            <i data-lucide="calendar" style="position: absolute; left: 1rem; color: var(--text-muted); width: 16px; pointer-events: none;"></i>
+                            <input type="text" id="dateFilter" class="btn-secondary" placeholder="Select Date"
+                                style="background: #fff; padding: 0.75rem 1rem 0.75rem 2.5rem; font-size: 0.85rem; border-radius: 12px; border: 1px solid var(--border-light); color: var(--text-dark); min-width: 160px; cursor: pointer;">
+                        </div>
+                        <select id="statusFilter" class="btn-secondary"
+                            style="background: #fff; padding: 0.75rem 1rem; font-size: 0.85rem; border-radius: 12px; border: 1px solid var(--border-light); cursor: pointer; min-width: 140px;">
+                            <option value="all">All Results</option>
+                            <option value="Pass">Pass</option>
+                            <option value="Fail">Fail</option>
+                        </select>
+                        <button id="downloadBtn" class="btn-primary"
+                            style="padding: 0.75rem 1.5rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.6rem; white-space: nowrap;">
+                            <i data-lucide="download"></i> Download Report
+                        </button>
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="padding: 1.5rem;">Student Info</th>
+                                <th style="padding: 1.5rem;">Metric Snapshot</th>
+                                <th style="padding: 1.5rem;">Predictive Output</th>
+                                <th style="padding: 1.5rem;">Audit Timestamp</th>
+                                <th style="padding: 1.5rem;">Control</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminLogTable"></tbody>
+                    </table>
+                </div>
+                <div id="noData" style="text-align: center; padding: 6rem 0; display: none;">
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Waiting for diagnostic transmissions to
+                        initialize...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const logTable = document.getElementById('adminLogTable');
+            const searchInput = document.getElementById('searchInput');
+            const statusFilter = document.getElementById('statusFilter');
+            const dateFilter = document.getElementById('dateFilter');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const noData = document.getElementById('noData');
+
+            let sourceData = [];
+            let currentFilteredData = [];
+
+            function normalizePrediction(item) {
+                const rawConfidence = item.confidence_score ?? item.score ?? 0;
+                const normalizedConfidence = rawConfidence > 1 ? rawConfidence / 100 : rawConfidence;
+
+                return {
+                    prediction_id: item.prediction_id || item.id || `${item.student_id || 'student'}-${item.prediction_date || item.timestamp || Date.now()}`,
+                    student_id: item.student_id || null,
+                    name: item.name || item.studentName || 'Anonymous',
+                    attendance: Number(item.attendance || item.inputs?.attendance || 0),
+                    study_hours: Number(item.study_hours || item.inputs?.studyHours || 0),
+                    assignments: Number(item.assignments || item.inputs?.assignments || 0),
+                    previous_score: Number(item.previous_score || item.inputs?.previousScore || item.inputs?.prevScores || 0),
+                    predicted_result: item.predicted_result || item.result || item.tier || 'Unknown',
+                    confidence_score: Number(normalizedConfidence),
+                    prediction_date: item.prediction_date || item.timestamp || Date.now(),
+                    email: item.email || 'guest@example.com'
+                };
+            }
+
+            function getTierColor(result) {
+                return result === 'Pass' ? '#10b981' : '#ef4444';
+            }
+
+            async function loadLog() {
+                try {
+                    const remoteData = await Auth.fetchAdminPredictions();
+                    sourceData = remoteData.map(normalizePrediction);
+                } catch (error) {
+                    sourceData = Auth.getGlobalLog().map(normalizePrediction);
+                }
+                renderLog();
+            }
+
+            function renderLog() {
+                logTable.innerHTML = '';
+
+                if (sourceData.length === 0) {
+                    noData.style.display = 'block';
+                    updateStats([]);
+                    currentFilteredData = [];
+                    return;
+                }
+
+                noData.style.display = 'none';
+                const sorted = [...sourceData].sort((a, b) => new Date(b.prediction_date).getTime() - new Date(a.prediction_date).getTime());
+
+                const search = searchInput.value.toLowerCase();
+                const filter = statusFilter.value;
+                const dateVal = dateFilter.value;
+
+                currentFilteredData = sorted.filter(item => {
+                    const matchesSearch = (item.name || '').toLowerCase().includes(search) || (item.email || '').toLowerCase().includes(search);
+                    const matchesFilter = filter === 'all' || (item.predicted_result || '').toLowerCase() === filter.toLowerCase();
+
+                    let matchesDate = true;
+                    if (dateVal) {
+                        const itemDate = new Date(item.prediction_date).toISOString().split('T')[0];
+                        matchesDate = itemDate === dateVal;
+                    }
+
+                    return matchesSearch && matchesFilter && matchesDate;
+                });
+
+                currentFilteredData.forEach(item => {
+                    const row = document.createElement('tr');
+                    const color = getTierColor(item.predicted_result);
+                    const initials = (item.name || 'Anon').split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                    const dateObj = new Date(item.prediction_date);
+                    const dateLabel = isNaN(dateObj.getTime())
+                        ? '---'
+                        : dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                    const timeLabel = isNaN(dateObj.getTime())
+                        ? '---'
+                        : dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    const confidencePercent = Math.round(item.confidence_score * 100);
+
+                    row.innerHTML = `
+                        <td style="padding: 1.5rem; border-bottom: 1px solid var(--border-light);">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 40px; height: 40px; border-radius: 10px; background: ${color}20; color: ${color}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; border: 1px solid ${color}40;">
+                                    ${initials}
+                                </div>
+                                <div style="display: flex; flex-direction: column;">
+                                    <strong style="color: var(--text-dark); font-size: 1rem;">${item.name || 'Anonymous'}</strong>
+                                    <small style="color: var(--text-muted); font-size: 0.75rem;">Student ID: ${item.student_id ?? '-'}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding: 1.5rem; border-bottom: 1px solid var(--border-light);">
+                            <div style="font-size: 0.8rem; display: flex; flex-direction: column; gap: 0.2rem;">
+                                <span>Attendance: <b style="color: var(--text-dark);">${item.attendance}%</b></span>
+                                <span>Study Hours: <b style="color: var(--text-dark);">${item.study_hours}h</b></span>
+                                <span>Assignments: <b style="color: var(--text-dark);">${item.assignments}%</b></span>
+                                <span>Previous Score: <b style="color: var(--primary);">${item.previous_score}%</b></span>
+                            </div>
+                        </td>
+                        <td style="padding: 1.5rem; border-bottom: 1px solid var(--border-light);">
+                            <div style="display: flex; align-items: center; gap: 0.8rem;">
+                                <div style="font-size: 1.5rem; font-weight: 800; color: ${color};">${confidencePercent}%</div>
+                                <span class="status-pill" style="background: ${color}15; color: ${color}; border: 1px solid ${color}30;">${item.predicted_result}</span>
+                            </div>
+                        </td>
+                        <td style="padding: 1.5rem; border-bottom: 1px solid var(--border-light);">
+                            <div style="font-size: 0.85rem;">
+                                <div style="color: var(--text-dark);">${dateLabel}</div>
+                                <div style="color: var(--text-muted); font-size: 0.75rem;">${timeLabel}</div>
+                            </div>
+                        </td>
+                        <td style="padding: 1.5rem; border-bottom: 1px solid var(--border-light);">
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Synced</span>
+                        </td>
+                    `;
+                    logTable.appendChild(row);
+                });
+
+                updateStats(sorted);
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+
+            function downloadReport() {
+                if (currentFilteredData.length === 0) {
+                    alert('No diagnostic records found to export.');
+                    return;
+                }
+
+                const headers = ['Student Name', 'Student ID', 'Attendance', 'Study Hours', 'Previous Score', 'Confidence', 'Result', 'Audit Date'];
+                const rows = currentFilteredData.map(item => [
+                    item.name || 'Anonymous',
+                    item.student_id ?? '',
+                    item.attendance || 0,
+                    item.study_hours || 0,
+                    item.previous_score || 0,
+                    Math.round((item.confidence_score || 0) * 100),
+                    item.predicted_result || 'Unknown',
+                    new Date(item.prediction_date).toLocaleString()
+                ]);
+
+                const csvContent = [headers, ...rows].map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+
+                link.setAttribute('href', url);
+                link.setAttribute('download', `LearnTrack_Intelligence_Report_${new Date().toISOString().split('T')[0]}.csv`);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            function updateStats(data) {
+                const total = data.length;
+                document.getElementById('totalPredictions').innerText = total;
+
+                const highRisk = data.filter(d => (d.predicted_result || '').toLowerCase() === 'fail').length;
+                document.getElementById('highRiskCount').innerText = highRisk;
+
+                const avgConfidence = total > 0
+                    ? Math.round((data.reduce((a, b) => a + (b.confidence_score || 0), 0) / total) * 100)
+                    : 0;
+                document.getElementById('avgProbability').innerText = avgConfidence + '%';
+
+                const users = new Set(data.filter(d => d.name).map(d => d.name)).size;
+                document.getElementById('uniqueUsers').innerText = users;
+            }
+
+            flatpickr('#dateFilter', {
+                dateFormat: 'Y-m-d',
+                altInput: true,
+                altFormat: 'F j, Y',
+                allowInput: true,
+                disableMobile: true,
+                onChange: renderLog
+            });
+
+            searchInput.addEventListener('input', renderLog);
+            statusFilter.addEventListener('change', renderLog);
+            dateFilter.addEventListener('input', renderLog);
+            downloadBtn.addEventListener('click', downloadReport);
+            window.addEventListener('predictionUpdated', loadLog);
+
+            loadLog();
+        });
+    </script>
+</body>
+
+</html>
+

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | LearnTrack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="learntrack_favicon_1776319314886.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .dashboard-main {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 100vh;
+            background: var(--bg-page);
+        }
+
+        .dashboard-sidebar {
+            background: #fff;
+            border-right: 1px solid var(--border-light);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .profile-section {
+            text-align: center;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 2.5rem;
+        }
+
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-page);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            border: 2px solid var(--border-light);
+            color: var(--primary);
+        }
+
+        .side-nav {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .side-link:hover, .side-link.active {
+            background: var(--bg-page);
+            color: var(--primary);
+        }
+
+        .dashboard-content {
+            padding: 2rem 3.5rem;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--bg-page);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .history-card {
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 1.25rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .data-table td {
+            padding: 1.5rem 1.25rem;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.95rem;
+        }
+
+        .status-pill {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-main {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-main">
+        <aside class="dashboard-sidebar">
+            <div class="profile-section">
+                <div class="avatar-circle"><i data-lucide="graduation-cap" style="width: 32px; height: 32px;"></i></div>
+                <h3 id="userName">Student Name</h3>
+                <p id="userEmail" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; word-break: break-all;">email@example.com</p>
+                <div class="badge" style="margin-top: 1.5rem; background: var(--bg-page); color: var(--primary);">Verified Learner</div>
+            </div>
+
+            <nav class="side-nav">
+                <a href="#" class="side-link active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="predict.html" class="side-link"><i data-lucide="sparkles"></i> New Prediction</a>
+                <a href="about.html" class="side-link"><i data-lucide="school"></i> Institutions</a>
+                <a href="#" class="side-link" onclick="Auth.logout()"><i data-lucide="log-out"></i> Logout</a>
+            </nav>
+
+            <div style="padding: 2rem; background: var(--bg-page); border-radius: 16px; margin-top: 2rem;">
+                <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;">
+                    Need assistance? <br>
+                    <a href="mailto:support@learntrack.ai" style="color: var(--primary); font-weight: 600; text-decoration: none;">Contact Intelligence Support</a>
+                </p>
+            </div>
+        </aside>
+
+        <main class="dashboard-content">
+            <div class="top-bar">
+                <div>
+                    <h1>Intelligence <span class="accent">Overview</span></h1>
+                    <p style="color: var(--text-muted);">Welcome back to your academic trajectory hub.</p>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button onclick="Auth.clearHistory()" class="btn-secondary" style="color: #ff6b6b; border-color: #ffeaea;">Clear History</button>
+                    <a href="predict.html" class="btn-primary" style="text-decoration: none;">Calculate Success</a>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="line-chart"></i></div>
+                    <div>
+                        <small style="color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Total Scans</small>
+                        <h2 id="totalRecords">0</h2>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="target"></i></div>
+                    <div>
+                        <small style="color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Avg Confidence</small>
+                        <h2 id="avgScore">0%</h2>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="award"></i></div>
+                    <div>
+                        <small style="color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px;">Latest Result</small>
+                        <h2 id="highTier">-</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h3>Recent Neural Analysis</h3>
+                    <div class="badge" style="background: var(--bg-page); color: var(--text-muted);">Real-time Sync Active</div>
+                </div>
+
+                <div id="noHistory" style="text-align: center; padding: 6rem 0; display: none;">
+                    <div style="font-size: 4rem; margin-bottom: 1.5rem; color: var(--border-light);"><i data-lucide="database" style="width: 80px; height: 80px;"></i></div>
+                    <h3>No Analysis Found</h3>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Your academic history is currently empty. Run a prediction to see insights.</p>
+                    <a href="predict.html" class="btn-primary" style="margin-top: 2rem; display: inline-block;">Start Assessment</a>
+                </div>
+
+                <div id="tableWrapper" style="display: none;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Assessment Target</th>
+                                <th>Success Index</th>
+                                <th>Result Status</th>
+                                <th>Data Integrity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTable">
+                            <!-- Injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = Auth.getUser();
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userEmail').textContent = user.email;
+
+            const history = Auth.getHistory().map(item => ({
+                ...item,
+                predicted_result: item.predicted_result || item.result || item.tier || 'Unknown',
+                confidence_score: Number(item.confidence_score ?? (item.score > 1 ? item.score / 100 : item.score) ?? 0),
+                timestamp: item.timestamp || Date.now()
+            }));
+
+            const tableBody = document.getElementById('historyTable');
+            const noHistory = document.getElementById('noHistory');
+            const tableWrapper = document.getElementById('tableWrapper');
+            const totalRecords = document.getElementById('totalRecords');
+            const avgScore = document.getElementById('avgScore');
+            const highTier = document.getElementById('highTier');
+
+            if (history.length === 0) {
+                noHistory.style.display = 'block';
+                tableWrapper.style.display = 'none';
+            } else {
+                noHistory.style.display = 'none';
+                tableWrapper.style.display = 'block';
+                totalRecords.textContent = history.length;
+
+                let confidenceSum = 0;
+                let latestResult = 'Unknown';
+                let latestTimestamp = 0;
+
+                history.forEach(item => {
+                    confidenceSum += item.confidence_score || 0;
+                    if ((item.timestamp || 0) > latestTimestamp) {
+                        latestTimestamp = item.timestamp || 0;
+                        latestResult = item.predicted_result || 'Unknown';
+                    }
+
+                    const row = document.createElement('tr');
+                    const color = (item.predicted_result || '').toLowerCase() === 'pass' ? '#10b981' : '#ef4444';
+                    const dateStr = new Date(item.timestamp).toLocaleDateString('en-US', {
+                        month: 'short', day: 'numeric', year: 'numeric'
+                    });
+                    const confidence = Math.round((item.confidence_score || 0) * 100);
+
+                    row.innerHTML = `
+                        <td style="color: var(--text-muted);">${dateStr}</td>
+                        <td style="font-weight: 600;">${item.studentName || user.name}</td>
+                        <td style="font-weight: 700; color: ${color};">${confidence}%</td>
+                        <td><span class="status-pill" style="background: ${color}10; color: ${color};">${item.predicted_result}</span></td>
+                        <td style="font-size: 0.8rem; color: var(--text-muted);">API Synced</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+
+                avgScore.textContent = Math.round((confidenceSum / history.length) * 100) + '%';
+                highTier.textContent = latestResult;
+            }
+        });
+    </script>
+</body>
+</html>

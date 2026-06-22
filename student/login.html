@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Flow | LearnTrack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="learntrack_favicon_1776319314886.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root { --font-display: 'Outfit', sans-serif; }
+        h1, h2, h3, .nav-logo { font-family: var(--font-display); }
+        .selection-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid var(--border-light);
+            background: var(--card-bg);
+            text-decoration: none;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 30px;
+        }
+        .selection-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 30px 60px rgba(26, 46, 37, 0.05);
+        }
+        .selection-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 15px rgba(46, 204, 113, 0.3));
+        }
+    </style>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">LearnTrack</a>
+        </div>
+    </nav>
+
+    <main class="container" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 1.5rem;">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <div class="badge" style="background: rgba(46, 204, 113, 0.1); color: var(--primary); margin-bottom: 1rem;">SECURE GATEWAY v2.0</div>
+            <h1 style="font-size: 3.5rem; letter-spacing: -2px; font-weight: 800;">Choose Your <span class="accent">Pathway.</span></h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Select the appropriate portal to continue your session.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; width: 100%; max-width: 900px;">
+            <a href="student-login.html" class="selection-card">
+                <div class="icon"><i data-lucide="graduation-cap"></i></div>
+                <h2 style="font-size: 2rem; margin-bottom: 1rem;">Student <span class="accent">Portal</span></h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Predict academic futures, track history, and access growth roadmaps.</p>
+            </a>
+
+            <a href="admin-login.html" class="selection-card">
+                <div class="icon"><i data-lucide="line-chart"></i></div>
+                <h2 style="font-size: 2rem; margin-bottom: 1rem;">Admin <span class="accent">Console</span></h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Monitor global trajectories, audit logs, and institutional health metrics.</p>
+            </a>
+        </div>
+
+        <div style="margin-top: 5rem; color: var(--text-muted); font-size: 0.85rem; display: flex; gap: 2rem;">
+            <span>● AES-256 Encrypted</span>
+            <span>● Verified Auth Nodes</span>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>

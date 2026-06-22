@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institutional Gate | Admin Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="learntrack_favicon_1776319314886.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --font-display: 'Outfit', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        .nav-logo {
+            font-family: var(--font-display);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1" style="background: var(--primary); opacity: 0.1;"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">LearnTrack</a>
+            <a href="login.html" class="btn-secondary"
+                style="font-size: 0.8rem; text-decoration: none; padding: 0.5rem 1rem;">Back to Selection</a>
+        </div>
+    </nav>
+
+    <main class="auth-wrapper"
+        style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+        <div class="glass-card"
+            style="width: 100%; max-width: 450px; padding: 4rem 3rem; box-shadow: 0 40px 100px rgba(0,0,0,0.1);">
+            <div
+                style="background: rgba(46, 204, 113, 0.1); width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; color: var(--primary); border: 1px solid var(--primary);">
+                <i data-lucide="shield-check" style="width: 32px; height: 32px;"></i>
+            </div>
+            <h2 style="text-align: center; margin-bottom: 0.8rem; font-size: 2.2rem; font-weight: 800;">Admin <span
+                    class="accent">Access</span></h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 3rem; font-size: 1rem;">Enter
+                institutional credentials to access global intelligence.</p>
+
+            <form id="adminLoginForm">
+                <div class="input-group" style="margin-bottom: 1.8rem;">
+                    <label for="email"
+                        style="color: var(--text-dark); font-weight: 600; opacity: 0.9; margin-bottom: 0.5rem; display: block;">Institutional
+                        Email</label>
+                    <input type="email" id="email" required placeholder="admin@edupredict.ai">
+                </div>
+
+                <div class="input-group" style="margin-bottom: 2.5rem;">
+                    <label for="password"
+                        style="color: var(--text-dark); font-weight: 600; opacity: 0.9; margin-bottom: 0.5rem; display: block;">Authorization
+                        Key</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+
+                <div id="loginError"
+                    style="color: var(--danger); font-size: 0.85rem; margin-bottom: 1.5rem; display: none; text-align: center;">
+                    Invalid institutional credentials.
+                </div>
+
+                <button type="submit" class="btn-primary"
+                    style="width: 100%; padding: 1.1rem; font-size: 1rem; font-weight: 700; letter-spacing: 0.5px;">
+                    AUTHORIZE ACCESS
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 2rem; font-size: 0.8rem; color: var(--text-muted); opacity: 0.6;">
+                Attempting unauthorized access is a violation of service terms.
+            </p>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorBox = document.getElementById('loginError');
+
+            errorBox.style.display = 'none';
+
+            Auth.apiLoginAdmin(email, password)
+                .then(() => {
+                    window.location.href = 'admin-dashboard.html';
+                })
+                .catch((error) => {
+                    errorBox.style.display = 'block';
+                    errorBox.textContent = error.message || 'Unauthorized: Admin credentials required.';
+                });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Performance | LearnTrack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="learntrack_favicon_1776319314886.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">LearnTrack</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="predict.html" class="active">Predictor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="header">
+            <h1 class="title">Performance <span class="accent">Predictor</span></h1>
+            <p class="subtitle">Enter the metrics below to generate a detailed student analysis.</p>
+        </header>
+
+        <div class="glass-card">
+            <form id="predictionForm" class="prediction-form">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="studentName">Student Full Name</label>
+                        <input type="text" id="studentName" name="studentName" placeholder="e.g. John Doe" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="studentEmail">Student Email (Optional)</label>
+                        <input type="email" id="studentEmail" name="studentEmail" placeholder="e.g. john@example.com">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="studentAge">Student Age (Optional)</label>
+                        <input type="number" id="studentAge" name="studentAge" min="5" max="100" step="1" placeholder="e.g. 18">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="attendance">Attendance Percentage (%)</label>
+                        <input type="number" id="attendance" name="attendance" min="0" max="100" step="0.1" placeholder="0-100" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="studyHours">Study Hours Per Day</label>
+                        <input type="number" id="studyHours" name="studyHours" min="0" max="24" step="0.5" placeholder="0-24" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="assignments">Assignment Completion Rate (%)</label>
+                        <input type="number" id="assignments" name="assignments" min="0" max="100" step="0.1" placeholder="0-100" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="prevScores">Previous Exam Score (%)</label>
+                        <input type="number" id="prevScores" name="prevScores" min="0" max="100" step="0.1" placeholder="0-100" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="predictBtn" class="btn-primary">
+                        <span>Analyze & Predict</span>
+                        <div class="btn-loader" id="btnLoader"></div>
+                    </button>
+                    <button type="reset" class="btn-secondary">Reset Form</button>
+                </div>
+            </form>
+        </div>
+
+        <section id="resultSection" class="result-section hidden">
+            <div class="result-card">
+                <div class="status-panel">
+                    <div class="badge" id="resBadge" style="margin-bottom: 1rem; font-size: 0.8rem; padding: 0.5rem 1rem;">System Verified</div>
+                    <span style="color: var(--text-muted); font-size: 0.9rem; font-weight: 500;">PREDICTED PERFORMANCE</span>
+                    <h2 id="resTier" class="tier-display">-</h2>
+                    <p id="predictionMessage" style="max-width: 600px; margin: 0 auto 2rem; line-height: 1.8; color: var(--text-muted);"></p>
+                    
+                    <div class="circular-progress">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="prog" id="scoreCircle" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <div class="score-text">
+                            <span id="scoreValue">0</span>
+                            <small>Success Index</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid" style="grid-template-columns: 1.5fr 1fr; margin-top: 1.5rem;">
+                    <div class="status-panel">
+                        <h4 style="margin-bottom: 2rem;">Variable Impact Breakdown</h4>
+                        <div class="metric-stats">
+                            <div class="stat-row" style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Attendance Impact</span>
+                                    <strong id="valAtnd">0%</strong>
+                                </div>
+                                <div class="stat-bar" style="height: 8px; background: rgba(26, 46, 37, 0.1); border-radius: 4px; overflow: hidden;">
+                                    <div id="barAtnd" class="stat-fill" style="height: 100%; width: 0; background: var(--primary); transition: width 1s ease;"></div>
+                                </div>
+                            </div>
+                            <div class="stat-row" style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Study Consistency</span>
+                                    <strong id="valStudy">0%</strong>
+                                </div>
+                                <div class="stat-bar" style="height: 8px; background: rgba(26, 46, 37, 0.1); border-radius: 4px; overflow: hidden;">
+                                    <div id="barStudy" class="stat-fill" style="height: 100%; width: 0; background: var(--primary); transition: width 1s ease;"></div>
+                                </div>
+                            </div>
+                            <div class="stat-row">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Assignment Quality</span>
+                                    <strong id="valAsgn">0%</strong>
+                                </div>
+                                <div class="stat-bar" style="height: 8px; background: rgba(26, 46, 37, 0.1); border-radius: 4px; overflow: hidden;">
+                                    <div id="barAsgn" class="stat-fill" style="height: 100%; width: 0; background: var(--primary); transition: width 1s ease;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-panel">
+                        <h4 style="margin-bottom: 1.5rem;">Strategic Guidance</h4>
+                        <ul id="recommendationList" style="list-style: none; padding: 0;">
+                            <!-- Injected -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="padding: 1rem 3rem;">Generate New Model</button>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">Data logged for audit under student profile.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">LearnTrack</a>
+                    <p>Pioneering the next generation of academic intelligence through ethical neural synthesis and data-driven insight.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="predict.html">Prediction Engine</a></li>
+                        <li><a href="about.html">Mission Control</a></li>
+                        <li><a href="index.html#features">Solution Architecture</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Institutional</h4>
+                    <ul class="footer-links">
+                        <li><a href="login.html">Staff Portal</a></li>
+                        <li><a href="admin-login.html">Admin Gate</a></li>
+                        <li><a href="#">Privacy Protocols</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">System Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LearnTrack Systems Global. All records synthesized locally.</p>
+                <div class="footer-bottom-links">
+                    <span style="opacity: 0.5;">v2.0.4 Neural Core</span>
+                    <a href="#">System Status: Operational</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
